@@ -117,7 +117,7 @@ def compute_offset(ref_dem_ds, src_dem_ds, src_dem_fn, mode='nuth', remove_outli
     #Compute stats for new masked difference map
     print("Filtered difference map")
     diff_stats = malib.print_stats(diff)
-    dz = diff_stats[5]
+    dz = float(diff_stats[5])
 
     print("Computing sub-pixel offset between DEMs using mode: %s" % mode)
 

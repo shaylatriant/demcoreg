@@ -294,7 +294,8 @@ def compute_offset_nuth(dh, slope, aspect, min_count=100, remove_outliers=True, 
     
     #Not going to help if we have a step function between two plateaus, but better than nothing
     #Calculate bin aspect spread
-    bin_ptp = np.cos(np.radians(bin_centers)).ptp()
+    bin_cent = np.cos(np.radians(bin_centers))
+    bin_ptp = np.ptp(bin_cent)
     min_bin_ptp = 1.0 
 
     #Should iterate here, if not enough bins, increase bin width
